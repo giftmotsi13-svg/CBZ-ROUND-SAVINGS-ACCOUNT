@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CBZ Round Savings Account — Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">CBZ <span class="brand-accent">ROUND</span> SAVINGS ACCOUNT</div>
+    <nav>
+      <button id="btn-landing" class="nav-btn">Home</button>
+      <button id="btn-dashboard" class="nav-btn">Dashboard</button>
+      <button id="btn-create-group" class="nav-btn primary">Start a Group</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Landing -->
+    <section id="landing" class="page">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Save Together. Grow Together. Secure Together.</h1>
+          <p class="lead">CBZ Round Savings Account — formal banking for informal groups. Earn 5% annual interest. Funeral cover included.</p>
+          <div class="cta-row">
+            <button id="startGroup" class="btn primary">Start a Group</button>
+            <button id="joinGroup" class="btn">Join Existing Group</button>
+            <button id="howItWorks" class="btn ghost">Learn How It Works</button>
+          </div>
+
+          <ul class="benefits">
+            <li>✓ Protected from theft</li>
+            <li>✓ Earn 5% Interest</li>
+            <li>✓ Funeral Cover Included</li>
+            <li>✓ No Early Withdrawals</li>
+            <li>✓ CBZ Security</li>
+          </ul>
+
+          <p class="social-proof">Trusted by thousands of Zimbabwean saving groups.</p>
+        </div>
+        <div class="hero-visual">
+          <!-- Simple 3D-like SVG placeholder -->
+          <svg viewBox="0 0 200 200" class="circle-scene" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffc857"/>
+                <stop offset="1" stop-color="#ff6f61"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="72" fill="#eaf4ff" stroke="#d0e8ff"/>
+            <!-- coins -->
+            <g transform="translate(60,80)">
+              <ellipse rx="12" ry="4" fill="#ffd966"/>
+              <rect x="-10" y="-18" width="20" height="12" rx="2" fill="#ffd966"/>
+            </g>
+            <!-- avatars -->
+            <g fill="#4a90e2" transform="translate(100,50)">
+              <circle r="8"/>
+              <rect x="-8" y="10" width="16" height="10" rx="4" fill="#4a90e2"/>
+            </g>
+            <g fill="#28a745" transform="translate(140,110)">
+              <circle r="8"/>
+              <rect x="-8" y="10" width="16" height="10" rx="4" fill="#28a745"/>
+            </g>
+            <g fill="#ff6f61" transform="translate(60,110)">
+              <circle r="8"/>
+              <rect x="-8" y="10" width="16" height="10" rx="4" fill="#ff6f61"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create / Join -->
+    <section id="createJoin" class="page hidden">
+      <h2>Create or Join a Group</h2>
+      <div class="card-row">
+        <div class="card">
+          <h3>Create New Group</h3>
+          <label>Full Name<input id="creatorName" placeholder="Your full name"></label>
+          <label>National ID<input id="creatorId" placeholder="National ID"></label>
+          <label>Phone Number<input id="creatorPhone" placeholder="+263..."></label>
+          <label>Email (optional)<input id="creatorEmail" placeholder="you@example.com"></label>
+          <label>Create Password<input id="creatorPassword" type="password"></label>
+          <button id="btn-create" class="btn primary">Continue & Verify (OTP simulated)</button>
+        </div>
+        <div class="card">
+          <h3>Join Existing Group</h3>
+          <label>Invitation Code<input id="inviteCode" placeholder="ABC123"></label>
+          <p>or scan QR code (simulated)</p>
+          <button id="btn-join" class="btn">Request to Join</button>
+        </div>
+      </div>
+      <div class="note">Group creator will approve join requests.</div>
+    </section>
+
+    <!-- KYC -->
+    <section id="kyc" class="page hidden">
+      <h2>KYC — Upload Documents</h2>
+      <div class="card-row">
+        <div class="card">
+          <label>National ID (image)<input id="kyc-id" type="file"></label>
+          <label>Selfie (image)<input id="kyc-selfie" type="file"></label>
+          <label>Proof of residence (optional)<input id="kyc-proof" type="file"></label>
+          <div id="kyc-status" class="status">Status: <span class="badge">Not submitted</span></div>
+          <button id="btn-submit-kyc" class="btn primary">Submit KYC (simulated)</button>
+        </div>
+        <div class="card">
+          <h3>What we do with your data</h3>
+          <p>We only use your documents to verify identity for the Round. Documents are stored securely and only accessible to CBZ verification team (simulated).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page hidden">
+      <h2 id="dash-title">Home</h2>
+      <div class="stats-row">
+        <div class="stat card">
+          <div class="stat-label">Current Balance</div>
+          <div id="stat-balance" class="stat-value">US$0</div>
+        </div>
+        <div class="stat card">
+          <div class="stat-label">Interest Earned</div>
+          <div id="stat-interest" class="stat-value">US$0</div>
+        </div>
+        <div class="stat card">
+          <div class="stat-label">Days Remaining</div>
+          <div id="stat-days" class="stat-value">—</div>
+        </div>
+        <div class="stat card">
+          <div class="stat-label">Next Contribution</div>
+          <div id="stat-next" class="stat-value">—</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="card large">
+          <h3 id="group-name">No Active Group</h3>
+          <div id="group-details" class="muted">Create a group to see details here.</div>
+
+          <div class="members-box">
+            <h4>Members</h4>
+            <ul id="member-list" class="member-list"></ul>
+            <div class="invite-actions">
+              <input id="invite-new" placeholder="Phone or email">
+              <button id="btn-invite" class="btn">Invite</button>
+            </div>
+          </div>
+
+          <div class="contrib-actions">
+            <button id="btn-make-contrib" class="btn primary">Make Contribution</button>
+            <button id="btn-view-history" class="btn">Contribution History</button>
+          </div>
+        </div>
+
+        <div class="card small">
+          <h4>Progress</h4>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+            <div id="progress-text">0%</div>
+          </div>
+
+          <h4>Activity</h4>
+          <ul id="activity-list" class="activity-list"></ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Contribution History -->
+    <section id="history" class="page hidden">
+      <h2>Contribution History</h2>
+      <table class="history-table">
+        <thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Interest</th><th>Receipt</th></tr></thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <div class="actions">
+        <button id="btn-back-dashboard" class="btn">Back</button>
+      </div>
+    </section>
+
+    <!-- Maturity Celebration -->
+    <section id="maturity" class="page hidden">
+      <div class="celebrate">
+        <h2>🎉 Congratulations!</h2>
+        <p>Your Round Savings cycle has ended.</p>
+        <div class="breakdown card">
+          <div>Principal <strong id="maturity-principal">US$0</strong></div>
+          <div>Interest <strong id="maturity-interest">US$0</strong></div>
+          <div>Total <strong id="maturity-total">US$0</strong></div>
+        </div>
+        <div class="actions">
+          <button id="btn-collect" class="btn primary">Collect Savings</button>
+          <button id="btn-start-new" class="btn">Start New Cycle</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>Prototype — CBZ Round Savings Account • Demo only</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

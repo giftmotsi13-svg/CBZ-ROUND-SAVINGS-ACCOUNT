@@ -1,0 +1,54 @@
+/* Simple prototype styles */
+:root{
+  --cbz-blue:#004A9F;
+  --accent:#FFC857;
+  --muted:#6b7280;
+  --bg:#f7fbff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:var(--bg);color:#0f172a}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:white;border-bottom:1px solid #e6eef8}
+.brand{font-weight:700}
+.brand-accent{color:var(--cbz-blue);margin-left:6px}
+nav{display:flex;gap:8px}
+.nav-btn{background:none;border:1px solid transparent;padding:8px 12px;border-radius:8px;cursor:pointer}
+.nav-btn.primary{background:var(--cbz-blue);color:white}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+.page{padding:12px}
+.hidden{display:none}
+.hero{display:flex;gap:32px;align-items:center}
+.hero-copy{flex:1}
+.hero-visual{width:220px}
+h1{font-size:28px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.cta-row{display:flex;gap:8px;margin-bottom:12px}
+.btn{background:white;border:1px solid #dbeafe;padding:10px 14px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--cbz-blue);color:white;border-color:var(--cbz-blue)}
+.btn.ghost{background:transparent;border:1px solid #c7e0ff}
+.benefits{list-style:none;padding:0;margin:12px 0;color:var(--muted)}
+.card-row{display:flex;gap:16px}
+.card{background:white;padding:16px;border-radius:10px;box-shadow:0 2px 8px rgba(10,20,40,0.04);flex:1}
+.card.large{flex:2}
+.card.small{flex:1}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+input[type=file]{display:block;margin-top:6px}
+input,textarea{padding:8px 10px;border-radius:8px;border:1px solid #e6eef8;width:100%;margin-top:6px}
+.status .badge{background:#fff3cd;padding:6px 8px;border-radius:8px}
+.stats-row{display:flex;gap:12px;margin:12px 0}
+.stat{padding:12px}
+.stat-label{color:var(--muted)}
+.stat-value{font-weight:700;font-size:18px}
+.members-box{margin-top:12px}
+.member-list{list-style:none;padding:0}
+.member-list li{padding:6px 0;border-bottom:1px dashed #eef6ff}
+.contri-actions{display:flex;gap:8px}
+.contri-actions .btn{margin-top:12px}
+.progress-bar{height:14px;background:#eef6ff;border-radius:10px;overflow:hidden}
+.progress-bar > div{height:100%;background:linear-gradient(90deg,var(--cbz-blue),#2b9af0);width:0}
+.progress-wrap{margin:8px 0}
+.activity-list{list-style:none;padding:0}
+.history-table{width:100%;border-collapse:collapse;background:white}
+.history-table th, .history-table td{padding:8px;border-bottom:1px solid #eef6ff}
+.celebrate{text-align:center;padding:32px}
+.site-footer{text-align:center;padding:16px;color:var(--muted)}
+.actions{margin-top:16px}
